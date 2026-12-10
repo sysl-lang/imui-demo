@@ -387,7 +387,7 @@ private one_frame_to_png() -> Result[unit, string]
             rows += b.rect.h
             band = next_band(mask, BANDS, screen, b.next)
 
-        print("frame ", step, ": ", cur.len, " commands, ", rows, " of 480 rows repainted")
+        println("frame ", step, ": ", cur.len, " commands, ", rows, " of 480 rows repainted")
 
         app.repainted = rows
         prev_n = cur.len
@@ -400,6 +400,6 @@ private one_frame_to_png() -> Result[unit, string]
 
     if !wrote.ok() then return Err("could not write demo.png")
 
-    print("wrote demo.png")
+    println("wrote demo.png")
     Ok(())
 end one_frame_to_png
